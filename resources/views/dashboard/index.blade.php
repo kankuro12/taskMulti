@@ -103,65 +103,68 @@
             <button class="btn-close" type="button" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body">
-            <form id="taskForm">
+            <form id="taskForm" >
                 <input id="taskUuid" type="hidden">
-                <div class="row g-3">
-                    <div class="col-12">
-                        <label class="form-label" for="taskTitle">Title</label>
-                        <input class="form-control" id="taskTitle" type="text" required>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label" for="taskDescription">Description</label>
-                        <textarea class="form-control" id="taskDescription" rows="4"></textarea>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label" for="taskDeadline">Deadline</label>
-                        <input class="form-control" id="taskDeadline" type="datetime-local">
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label" for="taskOrganization">Organization</label>
-                        <select class="form-select js-select2" id="taskOrganization"></select>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label" for="taskOrganizationQuickAdd">Quick add organization</label>
-                        <input class="form-control" id="taskOrganizationQuickAdd" type="text" placeholder="Create one while saving">
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label" for="taskStatus">Status</label>
-                        <select class="form-select js-select2" id="taskStatus"></select>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label" for="taskAssignees">Assignees</label>
-                        <select class="form-select js-select2" id="taskAssignees" multiple></select>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label" for="taskMediaUpload">Images / Video</label>
-                        <input class="form-control" id="taskMediaUpload" type="file" accept="image/*,video/*" multiple>
-                        <div class="form-text">Images are converted to WebP in browser when possible.</div>
-                    </div>
-                </div>
+                <div class="bg-white p-2">
 
-                <div class="mt-3 d-none" id="taskMediaListWrapper">
-                    <div class="small text-uppercase text-muted mb-2">Uploaded media</div>
-                    <div class="task-media-list" id="taskMediaList"></div>
-                </div>
-
-                <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
-                    <div>
-                        <div class="small text-uppercase text-muted">Checklist</div>
-                        <div class="fw-semibold">Smaller tasks with individual completion</div>
+                    <div class="row g-3" style="background:white;">
+                        <div class="col-12">
+                            <label class="form-label" for="taskTitle">Title</label>
+                            <input class="form-control" id="taskTitle" type="text" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="taskDescription">Description</label>
+                            <textarea class="form-control" id="taskDescription" rows="4"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="taskDeadline">Deadline</label>
+                            <input class="form-control" id="taskDeadline" type="datetime-local">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="taskOrganization">Organization</label>
+                            <select class="form-select js-select2" id="taskOrganization"></select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="taskOrganizationQuickAdd">Quick add organization</label>
+                            <input class="form-control" id="taskOrganizationQuickAdd" type="text" placeholder="Create one while saving">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="taskStatus">Status</label>
+                            <select class="form-select js-select2" id="taskStatus"></select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="taskAssignees">Assignees</label>
+                            <select class="form-select js-select2" id="taskAssignees" multiple></select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="taskMediaUpload">Images / Video</label>
+                            <input class="form-control" id="taskMediaUpload" type="file" accept="image/*,video/*" multiple>
+                            <div class="form-text">Images are converted to WebP in browser when possible.</div>
+                        </div>
                     </div>
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-outline-secondary btn-sm" id="addChecklistItem" type="button">Add item</button>
-                        <button class="btn btn-outline-dark btn-sm" id="finishAllChecklist" type="button">Finish all</button>
+    
+                    <div class="mt-3 d-none" id="taskMediaListWrapper" style="background:white;">
+                        <div class="small text-uppercase text-muted mb-2">Uploaded media</div>
+                        <div class="task-media-list" id="taskMediaList"></div>
                     </div>
-                </div>
-
-                <div id="checklistContainer"></div>
-
-                <div class="d-flex justify-content-between mt-4 border-top pt-3">
-                    <button class="btn btn-outline-danger d-none" id="taskDeleteButton" type="button">Delete</button>
-                    <button class="btn btn-primary" type="submit">Save task</button>
+    
+                    <div class="d-flex justify-content-between align-items-center mt-4 mb-3" style="background:white;">
+                        <div>
+                            <div class="small text-uppercase text-muted">Checklist</div>
+                            <div class="fw-semibold">Smaller tasks with individual completion</div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-secondary btn-sm" id="addChecklistItem" type="button">Add item</button>
+                            <button class="btn btn-outline-dark btn-sm" id="finishAllChecklist" type="button">Finish all</button>
+                        </div>
+                    </div>
+    
+                    <div id="checklistContainer" style="background:white;"></div>
+    
+                    <div class="d-flex justify-content-between mt-4 border-top pt-3" style="background:white;">
+                        <button class="btn btn-outline-danger d-none" id="taskDeleteButton" type="button">Delete</button>
+                        <button class="btn btn-primary" type="submit">Save task</button>
+                    </div>
                 </div>
             </form>
         </div>

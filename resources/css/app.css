@@ -1,0 +1,215 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'select2/dist/css/select2.min.css';
+
+:root {
+    --app-sand: #f5f1e8;
+    --app-ink: #143642;
+    --app-accent: #c84c09;
+    --app-muted: #6c7a80;
+    --app-panel: #fffdf8;
+}
+
+body {
+    background:
+        radial-gradient(circle at top right, rgba(200, 76, 9, 0.12), transparent 24%),
+        linear-gradient(180deg, #fbf7ef 0%, #f2ede3 100%);
+    color: var(--app-ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+}
+
+.navbar-brand {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.shell-panel {
+    background: rgba(255, 253, 248, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(20, 54, 66, 0.08);
+    border-radius: 1.25rem;
+    box-shadow: 0 22px 40px rgba(20, 54, 66, 0.08);
+}
+
+.metric-card {
+    border: 0;
+    border-radius: 1rem;
+    background: linear-gradient(160deg, rgba(20, 54, 66, 0.96), rgba(20, 54, 66, 0.84));
+    color: #f8f4ea;
+}
+
+.dashboard-toolbar .form-control,
+.dashboard-toolbar .form-select {
+    border-radius: 999px;
+}
+
+.task-board {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.task-column {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(20, 54, 66, 0.08);
+    border-radius: 1rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+}
+
+.task-column-body {
+    flex: 1;
+    min-height: 40px;
+}
+
+.task-card {
+    border: 1px solid rgba(20, 54, 66, 0.08);
+    border-radius: 1rem;
+    background: var(--app-panel);
+    box-shadow: 0 10px 20px rgba(20, 54, 66, 0.06);
+    cursor: grab;
+}
+
+.task-card .checklist-item {
+    border-bottom: 1px dashed rgba(20, 54, 66, 0.08);
+}
+
+.task-card .checklist-item:last-child {
+    border-bottom: 0;
+}
+
+.status-pill {
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    padding: 0.35rem 0.75rem;
+}
+
+.status-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.table-shell {
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+.task-panel {
+    --bs-offcanvas-width: min(820px, 100vw);
+    border-left: 1px solid rgba(20, 54, 66, 0.12);
+    background: #fffdf9;
+    box-shadow: -10px 0 25px rgba(20, 54, 66, 0.1);
+}
+
+@media (min-width: 1200px) {
+    .task-panel {
+        --bs-offcanvas-width: 860px;
+    }
+}
+
+.task-panel .offcanvas-body {
+    overflow-y: auto;
+}
+
+.task-media-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.75rem;
+}
+
+.task-media-item {
+    border: 1px solid rgba(20, 54, 66, 0.1);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: #fff;
+}
+
+.task-media-item img,
+.task-media-item video {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+}
+
+.task-media-caption {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.select2-container .select2-selection--single,
+.select2-container .select2-selection--multiple {
+    border: 1px solid var(--bs-border-color);
+    min-height: 38px;
+    border-radius: 999px;
+}
+
+.select2-container .select2-selection--multiple {
+    border-radius: 1rem;
+    padding: 2px 6px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 36px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 36px;
+}
+
+.select2-dropdown {
+    border: 1px solid rgba(20, 54, 66, 0.15);
+    border-radius: 0.75rem;
+}
+
+.sync-indicator {
+    font-size: 0.9rem;
+}
+
+.offline-banner {
+    border-left: 4px solid var(--app-accent);
+}
+
+.empty-state {
+    padding: 3rem 1.5rem;
+    border: 1px dashed rgba(20, 54, 66, 0.14);
+    border-radius: 1rem;
+    text-align: center;
+    color: var(--app-muted);
+}
+
+.admin-table td,
+.admin-table th {
+    vertical-align: middle;
+}
+
+.admin-user-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.user-card {
+    background: rgba(255, 253, 248, 0.94);
+    border: 1px solid rgba(20, 54, 66, 0.08);
+    border-radius: 1rem;
+    box-shadow: 0 16px 32px rgba(20, 54, 66, 0.07);
+}
+
+@media (max-width: 768px) {
+    .dashboard-toolbar .btn,
+    .dashboard-toolbar .form-control,
+    .dashboard-toolbar .form-select {
+        width: 100%;
+    }
+}

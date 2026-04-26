@@ -16,7 +16,7 @@ class MakeMainAdminCommand extends Command
     {
         $name = trim((string) ($this->argument('name') ?: $this->ask('Name')));
         $email = strtolower(trim((string) ($this->argument('email') ?: $this->ask('Email'))));
-        $password = (string) ($this->option('password') ?: $this->secret('Password'));
+        $password = (string) ($this->option('password') ?: $this->ask('Password'));
 
         if ($name === '' || $email === '' || $password === '') {
             $this->error('Name, email, and password are required.');
